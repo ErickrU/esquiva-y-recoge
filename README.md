@@ -1,0 +1,100 @@
+# Esquiva y recoge
+
+Minijuego de plataformas 2D hecho en **Godot 4.7** (GDScript) para el curso
+*Creación de Videojuegos* (UTEC). Controlas a un fantasma que recorre cada nivel
+recogiendo coleccionables, esquivando villanos y trampas, hasta llegar a las
+puertas del castillo del final.
+
+![Jugando el nivel 1](docs/img/jugando.jpg)
+
+## Cómo ejecutarlo
+
+1. Instala [Godot 4.7](https://godotengine.org/download) o superior.
+2. Clona este repo y abre `project.godot` con Godot.
+3. Pulsa **Play** (F5 / Cmd+B). La escena principal es `escenas/main.tscn`.
+
+Para probar el nivel 2 directo sin pasarte el 1: abre `escenas/nivel2.tscn` y
+usa *Ejecutar escena actual* (Cmd+R / F6).
+
+## Controles
+
+| Acción | Teclas |
+|---|---|
+| Moverse | ← → o A D |
+| Saltar (doble salto con rango 2) | Espacio / W / ↑ |
+| Dash | Shift |
+| Pausa | Esc / P |
+
+El salto tiene *coyote time* (puedes saltar un instante después de pisar el
+borde) y *jump buffer* (si pulsas justo antes de aterrizar, salta al llegar).
+
+## Mecánicas
+
+- **Puntos:** cada coleccionable vale 10. El HUD muestra puntos, rango,
+  coleccionables (p. ej. `12 / 20`) y el tiempo.
+- **Rangos (level up):** cada 100 puntos subes de rango con recompensa:
+  - Rango 2: **doble salto**
+  - Rango 3: **dash casi sin espera**
+  - Cada rango: +10 % de velocidad
+- **Villanos:** tres tipos (patrulla, perseguidor y volador). Caerles encima
+  los elimina y rebotas; tocarlos de lado cuenta como muerte.
+- **Peligros:** trampas de pinchos y caídas al vacío.
+- **Checkpoints:** antorchas que se encienden al pasar. Al morir reapareces en
+  la última conservando puntos, rango y coleccionables.
+- **Meta:** la puerta del castillo se abre, el fantasma entra con una animación
+  y aparece el menú final con puntuación / máxima, tiempo, muertes y récords.
+- **Récords:** por nivel (mejor puntuación y mejor tiempo), guardados en
+  `user://records.cfg`.
+- **Menús:** pantalla de título, pausa y menú de fin de nivel, con música y
+  efectos chiptune generados por código.
+
+![Level up](docs/img/level_up.jpg)
+
+## Niveles
+
+| | Nivel 1 «El castillo» | Nivel 2 «La fortaleza» |
+|---|---|---|
+| Escena | `escenas/main.tscn` | `escenas/nivel2.tscn` |
+| Coleccionables | 20 (máx. 200 pts) | 32 (máx. 320 pts) |
+| Villanos | 5 (3 patrulla, 1 perseguidor, 1 volador) | 8 (2 patrulla, 3 perseguidores, 3 voladores) |
+| Checkpoints | 3 | 3 |
+| Pinchos | 2 | 4 |
+| Plataformas móviles | 1 | 2 (una vertical) |
+
+Mapa del nivel 1:
+
+![Mapa del nivel 1](docs/img/mapa_nivel1.png)
+
+Mapa del nivel 2:
+
+![Mapa del nivel 2](docs/img/mapa_nivel2.png)
+
+Al completar el nivel 1, el botón **Siguiente nivel** del menú final lleva al
+nivel 2. El nivel 2 no tiene siguiente (el botón queda como *incoming*).
+
+![Menú final](docs/img/menu_final.jpg)
+
+## Estructura del proyecto
+
+```
+escenas/          escenas y scripts del juego (ver docs/ARQUITECTURA.md)
+sonidos/          efectos y música (WAV generados por herramientas/sonidos.py)
+kenney_tiny-dungeon/  tileset y sprites (Kenney, CC0)
+herramientas/     scripts de Python que regeneran sonidos y el nivel 2
+docs/             esta documentación (Godot ignora la carpeta)
+```
+
+- La arquitectura del código está explicada en
+  [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md), incluyendo **cómo crear un
+  nivel nuevo** y qué parámetros ajustar desde el Inspector.
+- Los generadores de contenido están documentados en
+  [`herramientas/README.md`](herramientas/README.md).
+
+## Créditos
+
+- **Código y diseño de niveles:** Erick Alexander Rangel Urbina.
+- **Arte:** [Kenney — Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon)
+  (dominio público, CC0) y una imagen de paisaje como fondo con parallax.
+- **Audio:** efectos y música chiptune sintetizados con
+  `herramientas/sonidos.py` (sin dependencias, WAV 16-bit).
+- **Motor:** [Godot Engine](https://godotengine.org/) 4.7.
