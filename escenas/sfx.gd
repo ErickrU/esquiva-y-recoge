@@ -29,8 +29,10 @@ static func tocar(nombre: String, volumen_db: float = 0.0, tono: float = 1.0) ->
 	reproductor.pitch_scale = tono
 	reproductor.process_mode = Node.PROCESS_MODE_ALWAYS
 	reproductor.finished.connect(reproductor.queue_free)
-	root.add_child(reproductor)
-	reproductor.play()
+	# Diferido: si se llama desde un _ready() la raíz aún está ocupada montando
+	# la escena y add_child fallaría. autoplay arranca el sonido al entrar al árbol.
+	reproductor.autoplay = true
+	root.add_child.call_deferred(reproductor)
 
 
 static func musica(nombre: String, volumen_db: float = -12.0) -> void:
@@ -44,11 +46,14 @@ static func musica(nombre: String, volumen_db: float = -12.0) -> void:
 		_musica = AudioStreamPlayer.new()
 		_musica.name = "Musica"
 		_musica.process_mode = Node.PROCESS_MODE_ALWAYS
-		root.add_child(_musica)
+		root.add_child.call_deferred(_musica)
 	_musica.stream = stream
 	_musica.volume_db = volumen_db
 	_musica_actual = nombre
-	_musica.play()
+	if _musica.is_inside_tree():
+		_musica.play()
+	else:
+		_musica.autoplay = true # sonará en cuanto entre al árbol
 
 
 static func detener_musica() -> void:
