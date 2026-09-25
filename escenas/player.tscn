@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cslp4malfolvi"]
+
+[ext_resource type="Texture2D" uid="uid://dy82xtwextqm1" path="res://kenney_tiny-dungeon/Tiles/tile_0121.png" id="1_esbpa"]
+[ext_resource type="Script" uid="uid://y8lwjbrden2f" path="res://escenas/player.gd" id="1_kkt6c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kkt6c"]
+radius = 12.0
+
+[node name="player" type="CharacterBody2D" unique_id=2104079301]
+script = ExtResource("1_kkt6c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1406491387]
+texture_filter = 1
+texture = ExtResource("1_esbpa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1732184506]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_kkt6c")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cqgnlk537tub0"]
+
+[ext_resource type="Texture2D" uid="uid://cgyt0qganh5f4" path="res://kenney_tiny-dungeon/Tiles/tile_0084.png" id="1_ko35i"]
+[ext_resource type="Script" uid="uid://dmhltem3nohfm" path="res://escenas/villian.gd" id="1_xk5fv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dboh1"]
+size = Vector2(17, 16)
+
+[node name="villian" type="Area2D" unique_id=216812163]
+script = ExtResource("1_xk5fv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1255361250]
+texture_filter = 1
+texture = ExtResource("1_ko35i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=37403816]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_dboh1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

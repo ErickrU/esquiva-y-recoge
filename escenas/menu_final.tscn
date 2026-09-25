@@ -1,0 +1,144 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://escenas/menu_final.gd" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.11, 0.13, 0.2, 0.96)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.85, 0.3, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="MenuFinal" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_menu")
+
+[node name="Raiz" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Oscuro" type="ColorRect" parent="Raiz"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Panel" type="PanelContainer" parent="Raiz"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margen" type="MarginContainer" parent="Raiz/Panel"]
+theme_override_constants/margin_left = 72
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 72
+theme_override_constants/margin_bottom = 52
+
+[node name="Columna" type="VBoxContainer" parent="Raiz/Panel/Margen"]
+theme_override_constants/separation = 24
+
+[node name="Titulo" type="Label" parent="Raiz/Panel/Margen/Columna"]
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 88
+text = "¡Nivel completado!"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Raiz/Panel/Margen/Columna"]
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 34
+text = "Llegaste a las puertas del castillo"
+horizontal_alignment = 1
+
+[node name="Datos" type="GridContainer" parent="Raiz/Panel/Margen/Columna"]
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 56
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="Encabezado" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+text = ""
+
+[node name="EncabezadoPartida" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 30
+text = "Esta partida"
+
+[node name="EncabezadoRecord" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_colors/font_color = Color(1, 0.75, 0.35, 1)
+theme_override_font_sizes/font_size = 30
+text = "Récord"
+
+[node name="PuntosNombre" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 42
+text = "Puntuación"
+
+[node name="PuntosValor" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_font_sizes/font_size = 42
+text = "0 / 0"
+
+[node name="PuntosRecord" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_colors/font_color = Color(1, 0.75, 0.35, 1)
+theme_override_font_sizes/font_size = 42
+text = "-"
+
+[node name="TiempoNombre" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 42
+text = "Tiempo"
+
+[node name="TiempoValor" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_font_sizes/font_size = 42
+text = "00:00"
+
+[node name="TiempoRecord" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_colors/font_color = Color(1, 0.75, 0.35, 1)
+theme_override_font_sizes/font_size = 42
+text = "-"
+
+[node name="MuertesNombre" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 42
+text = "Muertes"
+
+[node name="MuertesValor" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+theme_override_font_sizes/font_size = 42
+text = "0"
+
+[node name="MuertesRecord" type="Label" parent="Raiz/Panel/Margen/Columna/Datos"]
+text = ""
+
+[node name="Botones" type="HBoxContainer" parent="Raiz/Panel/Margen/Columna"]
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="BotonVolver" type="Button" parent="Raiz/Panel/Margen/Columna/Botones"]
+custom_minimum_size = Vector2(420, 96)
+theme_override_font_sizes/font_size = 36
+text = "Volver al inicio"
+
+[node name="BotonSiguiente" type="Button" parent="Raiz/Panel/Margen/Columna/Botones"]
+custom_minimum_size = Vector2(420, 96)
+theme_override_font_sizes/font_size = 36
+disabled = true
+text = "Siguiente nivel (incoming)"
+
+[connection signal="pressed" from="Raiz/Panel/Margen/Columna/Botones/BotonVolver" to="." method="_on_boton_volver_pressed"]
+[connection signal="pressed" from="Raiz/Panel/Margen/Columna/Botones/BotonSiguiente" to="." method="_on_boton_siguiente_pressed"]

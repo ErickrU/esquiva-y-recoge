@@ -1,0 +1,103 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://escenas/titulo.gd" id="1_titulo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.09, 0.1, 0.16, 0.92)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.85, 0.3, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="Titulo" type="CanvasLayer"]
+layer = 20
+process_mode = 3
+script = ExtResource("1_titulo")
+
+[node name="Raiz" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Oscuro" type="ColorRect" parent="Raiz"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="Raiz"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margen" type="MarginContainer" parent="Raiz/Panel"]
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 56
+
+[node name="Columna" type="VBoxContainer" parent="Raiz/Panel/Margen"]
+theme_override_constants/separation = 26
+
+[node name="Nombre" type="Label" parent="Raiz/Panel/Margen/Columna"]
+theme_override_colors/font_color = Color(1, 0.9, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 110
+text = "ESQUIVA Y RECOGE"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Raiz/Panel/Margen/Columna"]
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 1)
+theme_override_font_sizes/font_size = 36
+text = "Recoge los coleccionables, esquiva a los villanos y llega al castillo"
+horizontal_alignment = 1
+
+[node name="Nivel" type="Label" parent="Raiz/Panel/Margen/Columna"]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "Nivel 1"
+horizontal_alignment = 1
+
+[node name="Controles" type="Label" parent="Raiz/Panel/Margen/Columna"]
+theme_override_colors/font_color = Color(0.75, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 30
+text = "Controles"
+horizontal_alignment = 1
+
+[node name="Record" type="Label" parent="Raiz/Panel/Margen/Columna"]
+theme_override_colors/font_color = Color(1, 0.75, 0.35, 1)
+theme_override_font_sizes/font_size = 32
+text = "Récord: todavía no hay"
+horizontal_alignment = 1
+
+[node name="Botones" type="HBoxContainer" parent="Raiz/Panel/Margen/Columna"]
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="BotonJugar" type="Button" parent="Raiz/Panel/Margen/Columna/Botones"]
+custom_minimum_size = Vector2(360, 96)
+theme_override_font_sizes/font_size = 40
+text = "Jugar"
+
+[node name="BotonSalir" type="Button" parent="Raiz/Panel/Margen/Columna/Botones"]
+custom_minimum_size = Vector2(360, 96)
+theme_override_font_sizes/font_size = 40
+text = "Salir"
+
+[connection signal="pressed" from="Raiz/Panel/Margen/Columna/Botones/BotonJugar" to="." method="_on_boton_jugar_pressed"]
+[connection signal="pressed" from="Raiz/Panel/Margen/Columna/Botones/BotonSalir" to="." method="_on_boton_salir_pressed"]

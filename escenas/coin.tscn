@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dy8eph4mqrdqt"]
+
+[ext_resource type="Texture2D" uid="uid://dlmgs5nruux5d" path="res://kenney_tiny-dungeon/Tiles/tile_0120.png" id="1_ge5na"]
+[ext_resource type="Script" uid="uid://de65ckiu7to8o" path="res://escenas/coin.gd" id="1_yuusn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dboh1"]
+size = Vector2(8, 6)
+
+[node name="coin" type="Area2D" unique_id=91350610]
+script = ExtResource("1_yuusn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=119535309]
+texture_filter = 1
+position = Vector2(0, -2.3841858e-07)
+scale = Vector2(0.4843751, 0.46875)
+texture = ExtResource("1_ge5na")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1524796120]
+shape = SubResource("RectangleShape2D_dboh1")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

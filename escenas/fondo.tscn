@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://escenas/fondo.gd" id="1_fondo"]
+[ext_resource type="Texture2D" uid="uid://x3lvvtyry6un" path="res://thumb-1920-1351306.png" id="2_imagen"]
+
+[node name="Fondo" type="Parallax2D"]
+z_index = -1
+texture_filter = 1
+scroll_scale = Vector2(0.3, 0)
+script = ExtResource("1_fondo")
+
+[node name="Imagen" type="Sprite2D" parent="."]
+texture = ExtResource("2_imagen")
+centered = false
+
+[node name="ImagenEspejo" type="Sprite2D" parent="."]
+position = Vector2(1920, 0)
+texture = ExtResource("2_imagen")
+centered = false
+flip_h = true

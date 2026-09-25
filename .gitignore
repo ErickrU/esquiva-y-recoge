@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# macOS
+.DS_Store
+
+# Assets comprimidos (ya están descomprimidos en kenney_tiny-dungeon/)
+*.zip
+
+# Salidas de exportación
+/build/
+/export/

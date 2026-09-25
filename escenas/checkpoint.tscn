@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://escenas/checkpoint.gd" id="1_checkpoint"]
+[ext_resource type="Texture2D" path="res://kenney_tiny-dungeon/Tiles/tile_0125.png" id="2_antorcha"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
+size = Vector2(20, 28)
+
+[node name="Checkpoint" type="Area2D"]
+z_index = -1
+script = ExtResource("1_checkpoint")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_antorcha")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
