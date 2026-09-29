@@ -40,9 +40,16 @@ el repo). La invalidación tarda 1-3 minutos en propagarse.
   *Response Headers Policy* en CloudFront con esas dos cabeceras.
 - **Renderer.** Godot usa automáticamente *Compatibility* (WebGL 2) en web aunque
   el proyecto esté en Forward+.
+- **Compresión (lo que más pesa).** CloudFront solo comprime al vuelo archivos
+  de hasta 10 MB y el motor (`index.wasm`) pesa ~40 MB, así que sin hacer nada
+  viaja sin comprimir (~45 s de descarga). El script lo sube ya comprimido con
+  brotli (`-q 11`, 40 MB → 7 MB) y la cabecera `Content-Encoding: br`; el
+  navegador lo descomprime solo. Igual con el `.pck` y los `.js`.
 - **Caché.** `index.html` se sirve con `no-cache`; el `.wasm` con un año (cambia
-  de contenido solo al cambiar de versión de Godot). CloudFront comprime con
-  gzip/brotli sobre la marcha.
+  de contenido solo al cambiar de versión de Godot).
+- **Peso del `.pck`.** El fondo (`thumb-1920-1351306.png`, 1920×1076) se importa
+  con `compress/mode=1` (VRAM, con pérdida) en su `.import`: pasa de 2.7 MB a
+  0.4 MB sin diferencia visible. Si agregas imágenes grandes, haz lo mismo.
 - **Fuente.** La fuente por defecto del build web no trae los glifos `← →`, por
   eso los textos de controles dicen "Flechas".
 - **Costo.** CloudFront tiene 1 TB/mes de salida en la capa gratuita permanente
