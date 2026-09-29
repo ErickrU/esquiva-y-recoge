@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://escenas/checkpoint.tscn" id="8_checkpoint"]
 [ext_resource type="PackedScene" path="res://escenas/pinchos.tscn" id="9_pinchos"]
 [ext_resource type="PackedScene" path="res://escenas/plataforma_movil.tscn" id="10_plataforma"]
-[ext_resource type="PackedScene" path="res://escenas/nivel2.tscn" id="11_nivel2"]
+[ext_resource type="PackedScene" uid="uid://btw4grcljhd1v" path="res://escenas/nivel2.tscn" id="11_nivel2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_26pgj"]
 texture = ExtResource("3_jumxm")
@@ -154,7 +154,6 @@ sources/7 = SubResource("TileSetAtlasSource_26pgj")
 
 [node name="Main" type="Node2D" unique_id=1360949007]
 script = ExtResource("1_26pgj")
-nivel_id = "nivel1"
 nombre_nivel = "Nivel 1: El castillo"
 siguiente_nivel = ExtResource("11_nivel2")
 
@@ -244,29 +243,28 @@ position = Vector2(3661, 719)
 position = Vector2(4407, 815)
 tipo = 1
 
-[node name="villian5" parent="." instance=ExtResource("5_dkga6")]
+[node name="villian5" parent="." unique_id=1097924707 instance=ExtResource("5_dkga6")]
 position = Vector2(2408, 872)
 tipo = 2
 speed = 40.0
 move_distance = 60.0
 amplitud_vuelo = 10.0
 
-[node name="Checkpoint" parent="." instance=ExtResource("8_checkpoint")]
+[node name="Checkpoint" parent="." unique_id=2085886594 instance=ExtResource("8_checkpoint")]
 position = Vector2(1384, 481)
 
-[node name="Checkpoint2" parent="." instance=ExtResource("8_checkpoint")]
+[node name="Checkpoint2" parent="." unique_id=14567032 instance=ExtResource("8_checkpoint")]
 position = Vector2(1912, 481)
 
-[node name="Checkpoint3" parent="." instance=ExtResource("8_checkpoint")]
+[node name="Checkpoint3" parent="." unique_id=1839213166 instance=ExtResource("8_checkpoint")]
 position = Vector2(4136, 753)
 
-[node name="Pinchos" parent="." instance=ExtResource("9_pinchos")]
+[node name="Pinchos" parent="." unique_id=1446879148 instance=ExtResource("9_pinchos")]
 position = Vector2(1616, 561)
 
-[node name="Pinchos2" parent="." instance=ExtResource("9_pinchos")]
+[node name="Pinchos2" parent="." unique_id=1654655412 instance=ExtResource("9_pinchos")]
 position = Vector2(1840, 481)
 
-[node name="PlataformaMovil" parent="." instance=ExtResource("10_plataforma")]
+[node name="PlataformaMovil" parent="." unique_id=426449224 instance=ExtResource("10_plataforma")]
 position = Vector2(4296, 801)
-desplazamiento = Vector2(144, 0)
 duracion = 2.2
