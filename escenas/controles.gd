@@ -36,4 +36,5 @@ static func registrar() -> void:
 
 # Texto para mostrar los controles en pantalla
 static func descripcion() -> String:
-	return "← →  o  A D : moverse\nEspacio / W : saltar (doble salto al subir de rango)\nShift : dash\nEsc / P : pausa"
+	# Sin símbolos de flecha: la fuente del build web no trae esos glifos
+	return "Flechas  o  A D : moverse\nEspacio / W : saltar (doble salto al subir de rango)\nShift : dash\nEsc / P : pausa"

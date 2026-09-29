@@ -7,6 +7,16 @@ puertas del castillo del final.
 
 ![Jugando el nivel 1](docs/img/jugando.jpg)
 
+## Jugar en línea
+
+**https://dsdmppm8t3wom.cloudfront.net**
+
+Versión HTML5 servida desde AWS (S3 + CloudFront). Funciona en Chrome, Firefox,
+Edge y Safari de escritorio; la primera carga baja unos 40 MB (el motor), luego
+queda en caché. Para publicar una versión nueva: `herramientas/deploy_web.sh`
+(exporta, sube e invalida la caché). Detalles en
+[`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md).
+
 ## Cómo ejecutarlo
 
 1. Instala [Godot 4.7](https://godotengine.org/download) o superior.
