@@ -5,9 +5,17 @@
 # macOS
 .DS_Store
 
+# Python
+__pycache__/
+
 # Assets comprimidos (ya están descomprimidos en kenney_tiny-dungeon/)
 *.zip
 
 # Salidas de exportación
 /build/
 /export/
+
+# Datos locales del despliegue (bucket, distribución): cada quien los suyos
+herramientas/deploy.local.env
+*.local.env
+.env

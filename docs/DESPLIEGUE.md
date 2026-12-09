@@ -6,29 +6,59 @@ El juego se exporta a HTML5 con Godot y se sirve como sitio estático:
 navegador ──HTTPS──> CloudFront (CDN, caché, compresión) ──OAC──> S3 (bucket privado)
 ```
 
-| Recurso | Valor |
-|---|---|
-| URL pública | https://dsdmppm8t3wom.cloudfront.net |
-| Cuenta / región | TU-CUENTA / us-east-1 |
-| Bucket S3 (privado) | `TU-BUCKET` |
-| Distribución CloudFront | `TU-DISTRIBUCION` |
-| Origin Access Control | `TU-OAC` |
+Todo se crea en **tu propia cuenta de AWS** con la plantilla
+[`herramientas/web.yaml`](../herramientas/web.yaml). En el repositorio no hay
+identificadores de ninguna cuenta: el script los lee de la pila que tú creas.
 
 El bucket tiene bloqueado todo acceso público; solo la distribución puede leerlo
 (política del bucket con condición `AWS:SourceArn`). Acceder al bucket directo
 devuelve 403.
 
-## Publicar una versión nueva
+## Requisitos
+
+- [Godot 4.7](https://godotengine.org/download) con las **plantillas de
+  exportación web** instaladas (Editor → Gestionar plantillas de exportación).
+  El script busca Godot en la variable `GODOT`, en el `PATH` (`godot`) y en las
+  rutas habituales de macOS.
+- [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+  con credenciales de tu cuenta (`aws configure` o `aws login`) y una región
+  elegida (`aws configure set region us-east-1`, por ejemplo).
+- `brotli` (`brew install brotli` en macOS, `apt install brotli` en Linux).
+- `zsh` (viene con macOS). El script usa `stat -f`, propio de macOS; en Linux hay
+  que cambiarlo por `stat -c%s`.
+
+## Primera vez: crear la infraestructura
 
 ```sh
-herramientas/deploy_web.sh              # exporta + sube + invalida caché
-herramientas/deploy_web.sh --solo-subir # si ya exportaste desde el editor
+herramientas/deploy_web.sh --crear-infra
 ```
 
-Requisitos en la máquina: Godot 4.7 con las **plantillas de exportación web**
-instaladas (Editor → Gestionar plantillas de exportación), AWS CLI con
-credenciales de la cuenta, y el preset `Web` de `export_presets.cfg` (ya está en
-el repo). La invalidación tarda 1-3 minutos en propagarse.
+Despliega la pila de CloudFormation `esquiva-y-recoge-web` (unos 5 minutos, casi
+todo es CloudFront propagándose) y muestra tres salidas: el bucket, el id de la
+distribución y la URL pública (`https://xxxxxxxx.cloudfront.net`). Para usar
+otro nombre de pila: `PILA=mi-juego herramientas/deploy_web.sh --crear-infra`.
+
+## Publicar una versión
+
+```sh
+herramientas/deploy_web.sh              # exporta + sube + invalida la caché
+herramientas/deploy_web.sh --solo-subir # si ya exportaste desde el editor a build/web
+```
+
+El script toma el destino, por este orden, de:
+
+1. las variables de entorno `BUCKET`, `DISTRIBUTION_ID` y `URL`;
+2. el archivo `herramientas/deploy.local.env` (está en `.gitignore`), útil si
+   creaste el bucket y la distribución a mano:
+
+   ```sh
+   BUCKET="mi-bucket"
+   DISTRIBUTION_ID="EXXXXXXXXXXXXX"
+   URL="https://xxxxxxxx.cloudfront.net"
+   ```
+3. las salidas de la pila `$PILA`.
+
+La invalidación tarda 1-3 minutos en propagarse.
 
 ## Detalles que importan
 
@@ -46,33 +76,33 @@ el repo). La invalidación tarda 1-3 minutos en propagarse.
   brotli (`-q 11`, 40 MB → 7 MB) y la cabecera `Content-Encoding: br`; el
   navegador lo descomprime solo. Igual con el `.pck` y los `.js`.
 - **Caché.** `index.html` se sirve con `no-cache`; el `.wasm` con un año (cambia
-  de contenido solo al cambiar de versión de Godot).
-- **Peso del `.pck`.** El fondo (`thumb-1920-1351306.png`, 1920×1076) se importa
-  con `compress/mode=1` (VRAM, con pérdida) en su `.import`: pasa de 2.7 MB a
-  0.4 MB sin diferencia visible. Si agregas imágenes grandes, haz lo mismo.
+  de contenido solo al cambiar de versión de Godot). La distribución usa la
+  política administrada *CachingOptimized*, que respeta esas cabeceras.
+- **Peso del `.pck`.** El fondo (`thumb-1920-1351306.png`, 1920×1076) se importa con
+  `compress/mode=1` (VRAM, con pérdida) en su `.import`. Si agregas imágenes
+  grandes, haz lo mismo.
 - **Fuente.** La fuente por defecto del build web no trae los glifos `← →`, por
   eso los textos de controles dicen "Flechas".
 - **Costo.** CloudFront tiene 1 TB/mes de salida en la capa gratuita permanente
   y S3 cobra centavos por los 41 MB guardados. Para un proyecto de clase es
   prácticamente 0.
 
-## Cómo se creó (por si hay que rehacerlo)
-
-```sh
-aws s3api create-bucket --bucket TU-BUCKET --region us-east-1
-aws s3api put-public-access-block --bucket TU-BUCKET \
-  --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
-aws cloudfront create-origin-access-control --origin-access-control-config \
-  Name=esquiva-y-recoge-oac,SigningProtocol=sigv4,SigningBehavior=always,OriginAccessControlOriginType=s3
-aws cloudfront create-distribution --distribution-config file://cf_config.json   # origen S3 + OAC, index.html raíz, redirect-to-https, compresión
-aws s3api put-bucket-policy --bucket TU-BUCKET --policy file://bucket_policy.json  # permite s3:GetObject a cloudfront.amazonaws.com con SourceArn = la distribución
-```
-
 ## Borrar todo
 
 ```sh
-aws s3 rm s3://TU-BUCKET --recursive
-aws s3api delete-bucket --bucket TU-BUCKET
-# La distribución primero se deshabilita (update-distribution Enabled=false), se espera a Deployed y luego delete-distribution
-aws cloudfront delete-origin-access-control --id TU-OAC --if-match <ETag>
+BUCKET=$(aws cloudformation describe-stacks --stack-name esquiva-y-recoge-web \
+  --query "Stacks[0].Outputs[?OutputKey=='Bucket'].OutputValue" --output text)
+aws s3 rm "s3://$BUCKET" --recursive          # la pila no puede borrar un bucket con archivos
+aws cloudformation delete-stack --stack-name esquiva-y-recoge-web
+aws cloudformation wait stack-delete-complete --stack-name esquiva-y-recoge-web
+```
+
+## Alternativas sin AWS
+
+La carpeta `build/web` es un sitio estático normal: sirve en cualquier hosting
+de archivos (GitHub Pages, itch.io, Netlify...) siempre que entregue el `.wasm`
+con `Content-Type: application/wasm`. Para probarlo en tu máquina:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory build/web   # http://127.0.0.1:8000
 ```

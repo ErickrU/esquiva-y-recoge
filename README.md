@@ -11,20 +11,54 @@ puertas del castillo del final.
 
 **https://dsdmppm8t3wom.cloudfront.net**
 
-Versión HTML5 servida desde AWS (S3 + CloudFront). Funciona en Chrome, Firefox,
-Edge y Safari de escritorio; la primera carga baja unos 8 MB (el motor comprimido), luego
-queda en caché. Para publicar una versión nueva: `herramientas/deploy_web.sh`
-(exporta, sube e invalida la caché). Detalles en
-[`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md).
+Versión HTML5 (S3 + CloudFront). Funciona en Chrome, Firefox, Edge y Safari de
+escritorio; la primera carga baja unos 8 MB (el motor comprimido), luego queda
+en caché.
 
 ## Cómo ejecutarlo
 
-1. Instala [Godot 4.7](https://godotengine.org/download) o superior.
-2. Clona este repo y abre `project.godot` con Godot.
-3. Pulsa **Play** (F5 / Cmd+B). La escena principal es `escenas/main.tscn`.
+Requisitos: [Godot 4.7](https://godotengine.org/download) o superior (versión
+estándar, no hace falta .NET) y `git`. Nada más: no hay dependencias ni paso de
+compilación.
+
+```sh
+git clone https://github.com/ErickrU/esquiva-y-recoge.git
+```
+
+1. Abre Godot, pulsa **Importar** y elige `esquiva-y-recoge/project.godot`. La
+   primera vez tarda unos segundos en importar los sprites y los sonidos (crea
+   la carpeta `.godot/`, que no se versiona).
+2. Pulsa **Play** (F5 / Cmd+B). La escena principal es `escenas/main.tscn`.
 
 Para probar el nivel 2 directo sin pasarte el 1: abre `escenas/nivel2.tscn` y
 usa *Ejecutar escena actual* (Cmd+R / F6).
+
+Desde la terminal, con `godot` en el `PATH`:
+
+```sh
+godot --path esquiva-y-recoge --import     # primera vez: importa los recursos
+godot --path esquiva-y-recoge              # jugar
+godot --path esquiva-y-recoge -e           # abrir el editor
+```
+
+## Exportar y publicar
+
+- **Web (HTML5).** El preset `Web` ya está en `export_presets.cfg`. Con las
+  plantillas de exportación instaladas (Editor → Gestionar plantillas de
+  exportación):
+
+  ```sh
+  mkdir -p build/web
+  godot --headless --path . --export-release "Web" build/web/index.html
+  python3 -m http.server 8000 --bind 127.0.0.1 --directory build/web   # probar en http://127.0.0.1:8000
+  ```
+
+  Para publicarlo en tu cuenta de AWS, `herramientas/deploy_web.sh` crea la
+  infraestructura (`--crear-infra`), exporta, sube e invalida la caché. Guía
+  paso a paso en [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md); `build/web` también
+  sirve tal cual en GitHub Pages o itch.io.
+- **Escritorio (Windows, macOS, Linux).** En el editor: Proyecto → Exportar →
+  Añadir… y elige la plataforma; no necesita ninguna opción especial.
 
 ## Controles
 
@@ -90,15 +124,18 @@ nivel 2. El nivel 2 no tiene siguiente (el botón queda como *incoming*).
 escenas/          escenas y scripts del juego (ver docs/ARQUITECTURA.md)
 sonidos/          efectos y música (WAV generados por herramientas/sonidos.py)
 kenney_tiny-dungeon/  tileset y sprites (Kenney, CC0)
-herramientas/     scripts de Python que regeneran sonidos y el nivel 2
+herramientas/     generadores de sonidos y del nivel 2, despliegue web (Godot ignora la carpeta)
 docs/             esta documentación (Godot ignora la carpeta)
+export_presets.cfg    preset de exportación web
 ```
 
 - La arquitectura del código está explicada en
   [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md), incluyendo **cómo crear un
   nivel nuevo** y qué parámetros ajustar desde el Inspector.
-- Los generadores de contenido están documentados en
-  [`herramientas/README.md`](herramientas/README.md).
+- Los generadores de contenido (Python 3, sin dependencias) están documentados
+  en [`herramientas/README.md`](herramientas/README.md): `sonidos.py` regenera
+  los WAV y `nivel2.py` regenera `escenas/nivel2.tscn`.
+- El despliegue web está en [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md).
 
 ## Créditos
 

@@ -1,0 +1,87 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Esquiva y recoge - sitio web estatico del juego (exportacion HTML5 de Godot).
+  Bucket S3 privado + CloudFront con Origin Access Control. Ver docs/DESPLIEGUE.md.
+
+Resources:
+  # Bucket privado: nadie lo lee directo, solo la distribucion de CloudFront
+  Bucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+
+  ControlDeAcceso:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub ${AWS::StackName}-oac
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  Distribucion:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: Esquiva y recoge (juego web)
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: bucket
+            DomainName: !GetAtt Bucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt ControlDeAcceso.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: bucket
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          Compress: true
+          # Politica administrada «CachingOptimized»: respeta el Cache-Control con que
+          # deploy_web.sh sube cada archivo (index.html no-cache, el .wasm un año)
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+
+  # Solo esta distribucion puede leer el bucket
+  PoliticaBucket:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Bucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: SoloCloudFront
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub ${Bucket.Arn}/*
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribucion}
+
+Outputs:
+  Bucket:
+    Description: Bucket donde deploy_web.sh sube el juego.
+    Value: !Ref Bucket
+  DistribucionId:
+    Description: Distribucion de CloudFront (para invalidar la cache).
+    Value: !Ref Distribucion
+  Url:
+    Description: Direccion publica del juego.
+    Value: !Sub https://${Distribucion.DomainName}
