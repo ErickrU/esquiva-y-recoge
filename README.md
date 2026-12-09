@@ -127,6 +127,7 @@ kenney_tiny-dungeon/  tileset y sprites (Kenney, CC0)
 herramientas/     generadores de sonidos y del nivel 2, despliegue web (Godot ignora la carpeta)
 docs/             esta documentación (Godot ignora la carpeta)
 export_presets.cfg    preset de exportación web
+LICENSE           licencia MIT
 ```
 
 - La arquitectura del código está explicada en
@@ -148,3 +149,17 @@ export_presets.cfg    preset de exportación web
 - **Audio:** efectos y música chiptune sintetizados con
   `herramientas/sonidos.py` (sin dependencias, WAV 16-bit).
 - **Motor:** [Godot Engine](https://godotengine.org/) 4.7.
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Erick Alexander Rangel Urbina. Puedes usar, copiar,
+modificar y redistribuir el código, las escenas, los niveles y los sonidos de
+este proyecto, también con fines comerciales, **siempre que conserves el aviso
+de copyright y la licencia**, es decir, que digas que el original es mío.
+
+Lo que no es mío mantiene su propia licencia y no queda cubierto por la MIT:
+
+- `kenney_tiny-dungeon/`: Kenney, CC0 (dominio público; ver su `License.txt`).
+- `thumb-1920-1351306.png`: imagen de fondo de autor no identificado (ver Créditos).
+- El motor Godot, incluido en las versiones exportadas: licencia MIT de sus autores.
+
