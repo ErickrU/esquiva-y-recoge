@@ -141,7 +141,10 @@ export_presets.cfg    preset de exportación web
 
 - **Código y diseño de niveles:** Erick Alexander Rangel Urbina.
 - **Arte:** [Kenney — Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon)
-  (dominio público, CC0) y una imagen de paisaje como fondo con parallax.
+  (dominio público, CC0). El fondo con parallax (`thumb-1920-1351306.png`) es una
+  imagen de paisaje en pixel art descargada de un sitio web de imágenes de uso
+  libre; no tengo identificado al autor. Si es tuya, abre un *issue* y pongo el
+  crédito o la retiro.
 - **Audio:** efectos y música chiptune sintetizados con
   `herramientas/sonidos.py` (sin dependencias, WAV 16-bit).
 - **Motor:** [Godot Engine](https://godotengine.org/) 4.7.
